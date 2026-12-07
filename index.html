@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>TaskFlow</h1>
+      <p>Manage your tasks and track your progress</p>
+
+      <form>
+        <label for="task-name">Task Name:</label>
+        <input
+          type="text"
+          id="task-name"
+          name="task-name"
+          placeholder="Enter task name"
+        />
+
+        <label for="priority">Priority:</label>
+        <select id="priority" name="priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit">Add Task</button>
+      </form>
+    </header>
+    <main>
+      <section>
+        <h2>To Do (3)</h2>
+        <article class="task-card">
+          <h3>Build Product Catalog</h3>
+          <p class="priority priority-high">High</p>
+          <p>Due: 10 December 2026</p>
+        </article>
+
+        <article class="task-card">
+          <h3>Implement Search Feature</h3>
+          <p class="priority priority-medium">Medium</p>
+          <p>Due: 12 December 2026</p>
+        </article>
+
+        <article class="task-card">
+          <h3>Prepare API Documentation</h3>
+          <p class="priority priority-low">Low</p>
+          <p>Due: 15 December 2026</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>In Progress (2)</h2>
+        <article class="task-card">
+          <h3>Develop User Authentication</h3>
+          <p class="priority priority-high">High</p>
+          <p>Due: 11 December 2026</p>
+        </article>
+
+        <article class="task-card">
+          <h3>Configure Database Schema</h3>
+          <p class="priority priority-medium">Medium</p>
+          <p>Due: 13 December 2026</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Done (1)</h2>
+        <article class="task-card">
+          <h3>Initialize Git Repository</h3>
+          <p class="priority priority-low">Low</p>
+          <p>Due: 9 December 2026</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

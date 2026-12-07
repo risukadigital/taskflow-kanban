@@ -1,0 +1,128 @@
+:root {
+  --primary-color: #2563eb;
+  --background-color: #f3f4f6;
+  --card-color: #ffffff;
+  --text-color: #1f2937;
+  --priority-high-bg: #fee2e2;
+  --priority-high-text: #b91c1c;
+
+  --priority-medium-bg: #fef3c7;
+  --priority-medium-text: #92400e;
+
+  --priority-low-bg: #dcfce7;
+  --priority-low-text: #166534;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+header {
+  background-color: var(--primary-color);
+  color: var(--card-color);
+  padding: 24px;
+  text-align: center;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 24px;
+}
+
+section {
+  background-color: var(--card-color);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.task-card {
+  background-color: var(--background-color);
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.task-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.priority {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.priority-high {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
+
+.priority-medium {
+  background-color: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
+}
+
+.priority-low {
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low-text);
+}
+
+.task-card p:last-child {
+  margin-bottom: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+form input,
+form select {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+form button {
+  background-color: var(--background-color);
+  color: var(--primary-color);
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #dbeafe;
+}
+
+@media (max-width: 700px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
