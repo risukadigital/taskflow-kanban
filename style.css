@@ -126,3 +126,35 @@ form button:hover {
     grid-template-columns: 1fr;
   }
 }
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.task-actions button {
+  padding: 7px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: bold;
+}
+
+.task-actions button:hover {
+  opacity: 0.85;
+}
+
+.task-actions button[data-action="delete"] {
+  background-color: #dc2626;
+}
+header h1 {
+  color: #000000;
+  font-size: 42px;
+}
+header p {
+  color: #facc15;
+  font-size: 30px;
+}
