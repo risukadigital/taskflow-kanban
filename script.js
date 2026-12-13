@@ -42,12 +42,52 @@ const tasks = [
     dueDate: "9 December 2026",
   },
 ];
-
-const savedTasks = localStorage.getItem("tasks");
-
-if (savedTasks) {
-  tasks.splice(0, tasks.length, ...JSON.parse(savedTasks));
+function saveTasks() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
 }
+const savedTasks = localStorage.getItem("tasks") || "[]";
+
+tasks.splice(0, tasks.length, ...JSON.parse(savedTasks));
+
+const importButton = document.getElementById("import-tasks");
+const searchInput = document.getElementById("task-search");
+let searchTerm = "";
+
+importButton.addEventListener("click", async function () {
+  importButton.textContent = "Importing...";
+  try {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/todos?_limit=5",
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch tasks");
+    }
+
+    const sampleTasks = await response.json();
+    console.log(sampleTasks);
+    const importedTasks = sampleTasks.map(function (item, index) {
+      return {
+        id: Date.now() + index,
+        title: item.title,
+        priority: "medium",
+        status: item.completed ? "done" : "todo",
+        dueDate: "Not set",
+      };
+    });
+    console.log(importedTasks);
+
+    tasks.push(...importedTasks);
+    saveTasks();
+    render();
+  } catch (error) {
+    console.error("Error importing tasks:", error);
+    alert("Failed to import tasks. Please try again.");
+  } finally {
+    importButton.textContent = "Import Sample Tasks";
+  }
+});
+
 function render() {
   const todoList = document.getElementById("todo-list");
   const doingList = document.getElementById("doing-list");
@@ -57,7 +97,10 @@ function render() {
   doingList.innerHTML = "";
   doneList.innerHTML = "";
 
-  tasks.forEach(function (task) {
+  const filteredTasks = tasks.filter(function (task) {
+    return task.title.toLowerCase().includes(searchTerm.toLowerCase());
+  });
+  filteredTasks.forEach(function (task) {
     const card = document.createElement("article");
     card.className = "task-card";
     card.dataset.id = task.id;
@@ -143,11 +186,15 @@ taskForm.addEventListener("submit", function (event) {
     dueDate: "Not set",
   };
   tasks.push(newTask);
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+  saveTasks();
   render();
   taskForm.reset();
 });
 render();
+searchInput.addEventListener("input", function () {
+  searchTerm = searchInput.value;
+  render();
+});
 const board = document.querySelector("main");
 board.addEventListener("click", function (event) {
   const button = event.target.closest("button");
@@ -200,6 +247,6 @@ board.addEventListener("click", function (event) {
     }
   }
 
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+  saveTasks();
   render();
 });
