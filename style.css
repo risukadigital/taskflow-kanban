@@ -152,9 +152,9 @@ form button:hover {
 }
 header h1 {
   color: #000000;
-  font-size: 42px;
+  font-size: 63px;
 }
 header p {
-  color: #facc15;
-  font-size: 30px;
+  color: lch(91.42% 2.21 5.79);
+  font-size: 35px;
 }
