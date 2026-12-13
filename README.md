@@ -1,32 +1,41 @@
 # TaskFlow – Kanban Board
 
-An interactive, responsive Kanban board built with HTML, CSS, and vanilla JavaScript for the SkillMe Full Stack Engineer Internship – Week 2 assignment.
+A simple, responsive Kanban board built with HTML, CSS, and Vanilla JavaScript for the SkillMe Full Stack Engineer Internship – Week 3 assignment.
 
 ## Features
 
 - Three columns: To Do, In Progress, and Done.
 - Add new tasks with priority selection.
-- Reject empty task titles.
-- Move tasks between columns using left and right buttons.
-- Delete tasks with confirmation.
-- Dynamic task counts for each column.
-- Render task cards dynamically from a JavaScript array.
-- Event delegation for handling task actions.
-- Save task data using Local Storage.
+- Move tasks between columns.
+- Delete tasks.
 - Color-coded priorities: High, Medium, and Low.
+- Save tasks using browser LocalStorage.
+- Automatically load saved tasks when the application starts.
+- Import sample tasks from an external API.
+- Loading state and error handling during API requests.
+- Live search to filter tasks by title.
 - Responsive layout for smaller screens.
 
 ## Technologies
 
 - HTML5
 - CSS3
-- JavaScript (Vanilla JavaScript)
+- Vanilla JavaScript
 - DOM Manipulation
-- JavaScript Arrays and Objects
-- Event Listeners and Event Delegation
-- Local Storage
+- LocalStorage API
+- Fetch API
+- Async/Await
+- JSON
 - CSS Grid and Flexbox
 - CSS Variables and Media Queries
+
+## API Integration
+
+Sample tasks are imported from JSONPlaceholder:
+
+https://jsonplaceholder.typicode.com/todos?_limit=5
+
+The imported API data is converted into the TaskFlow task structure before being displayed and saved.
 
 ## Project Structure
 
@@ -42,22 +51,18 @@ taskflow/
 
 1. Clone or download this repository.
 2. Open the project folder.
-3. Open `index.html` in your web browser.
-4. Start adding, moving, and deleting tasks.
+3. Open `index.html` in a web browser.
 
-No installation required.
+No additional installation is required.
 
-## What I Learned
+An internet connection is required to import sample tasks from the external API.
 
-- Managing application data using an array of objects.
-- Creating dynamic task cards with JavaScript.
-- Handling form submissions and click events.
-- Implementing event delegation using `data-id` and `data-action`.
-- Updating the interface through a reusable `render()` function.
-- Saving and retrieving data with Local Storage.
+## Data Persistence
+
+Tasks are stored in the browser's LocalStorage, allowing task data to remain available after refreshing the page in the same browser.
 
 ## Author
 
 Fauzanal Putra
 
-**SkillMe – Full Stack Engineer Internship | Week 2**
+**SkillMe – Full Stack Engineer Internship | Week 3**
