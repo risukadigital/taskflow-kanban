@@ -53,39 +53,59 @@ const importButton = document.getElementById("import-tasks");
 const searchInput = document.getElementById("task-search");
 let searchTerm = "";
 
-importButton.addEventListener("click", async function () {
-  importButton.textContent = "Importing...";
-  try {
-    const response = await fetch(
-      "https://jsonplaceholder.typicode.com/todos?_limit=5",
-    );
+importButton.addEventListener("click", function () {
+  const sampleTasks = [
+    {
+      title: "Build Product Catalog",
+      priority: "high",
+      status: "todo",
+      dueDate: "December 20, 2026",
+    },
+    {
+      title: "Implement Search Feature",
+      priority: "medium",
+      status: "todo",
+      dueDate: "December 22, 2026",
+    },
+    {
+      title: "Prepare API Documentation",
+      priority: "low",
+      status: "todo",
+      dueDate: "December 24, 2026",
+    },
+    {
+      title: "Develop User Authentication",
+      priority: "high",
+      status: "doing",
+      dueDate: "December 21, 2026",
+    },
+    {
+      title: "Configure Database Schema",
+      priority: "medium",
+      status: "doing",
+      dueDate: "December 23, 2026",
+    },
+    {
+      title: "Initialize Git Repository",
+      priority: "low",
+      status: "done",
+      dueDate: "December 18, 2026",
+    },
+  ];
 
-    if (!response.ok) {
-      throw new Error("Failed to fetch tasks");
-    }
+  const importedTasks = sampleTasks.map(function (item, index) {
+    return {
+      id: Date.now() + index,
+      title: item.title,
+      priority: item.priority,
+      status: item.status,
+      dueDate: item.dueDate,
+    };
+  });
 
-    const sampleTasks = await response.json();
-    console.log(sampleTasks);
-    const importedTasks = sampleTasks.map(function (item, index) {
-      return {
-        id: Date.now() + index,
-        title: item.title,
-        priority: "medium",
-        status: item.completed ? "done" : "todo",
-        dueDate: "Not set",
-      };
-    });
-    console.log(importedTasks);
-
-    tasks.push(...importedTasks);
-    saveTasks();
-    render();
-  } catch (error) {
-    console.error("Error importing tasks:", error);
-    alert("Failed to import tasks. Please try again.");
-  } finally {
-    importButton.textContent = "Import Sample Tasks";
-  }
+  tasks.push(...importedTasks);
+  saveTasks();
+  render();
 });
 
 function render() {
