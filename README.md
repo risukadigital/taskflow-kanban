@@ -12,8 +12,6 @@ A responsive Kanban board built with HTML, CSS, and Vanilla JavaScript for the S
 - Color-coded priorities: High, Medium, and Low.
 - Save tasks using browser LocalStorage.
 - Automatically load saved tasks when the application starts.
-- Import sample tasks from an external API.
-- Loading state and error handling during API requests.
 - Live search to filter tasks by title.
 - Visual highlight on target columns during drag-and-drop.
 - Keyboard navigation with visible focus indicators.
@@ -27,19 +25,15 @@ A responsive Kanban board built with HTML, CSS, and Vanilla JavaScript for the S
 - DOM Manipulation
 - HTML Drag and Drop API
 - LocalStorage API
-- Fetch API
-- Async/Await
-- JSON
 - CSS Grid and Flexbox
 - CSS Variables and Media Queries
 
-## API Integration
+## Sample Tasks
 
-Sample tasks are imported from JSONPlaceholder:
+TaskFlow includes six predefined sample tasks written in English.
 
-https://jsonplaceholder.typicode.com/todos?_limit=5
-
-The imported API data is converted into the TaskFlow task structure before being displayed and saved.
+Users can import these sample tasks directly into the Kanban board.
+The imported tasks are saved in browser LocalStorage.
 
 ## Project Structure
 
@@ -58,8 +52,7 @@ taskflow/
 3. Open `index.html` in a web browser.
 
 No additional installation is required.
-
-An internet connection is required to import sample tasks from the external API.
+No internet connection is required to import sample tasks.
 
 ## Data Persistence
 
@@ -94,7 +87,17 @@ The following features have been manually tested:
 
 ## Deployment
 
-Live Demo: To be added after deployment.
+TaskFlow is deployed using GitHub Pages.
+
+Live Demo:
+https://risukadigital.github.io/taskflow-kanban/
+
+GitHub Repository:
+https://github.com/risukadigital/taskflow-kanban
+
+## Screenshots
+
+![TaskFlow Kanban Board](screenshots/taskflow-board.png)
 
 ## Author
 
